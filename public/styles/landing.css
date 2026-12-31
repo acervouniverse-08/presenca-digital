@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
 
 :root {
@@ -7,9 +8,8 @@
   --background: #F7F4EC;
   --surface: #E8DECE;
   --text: #303A38;
-
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Montserrat", Arial, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Montserrat', Arial, sans-serif;
 }
 
 * {
@@ -26,7 +26,7 @@ body {
   color: var(--text);
   font-family: var(--font-body);
   font-size: 15px;
-  line-height: 1.7;
+  line-height: 1.85;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,125 +36,132 @@ img {
   object-fit: cover;
 }
 
-h1,
-h2,
-h3 {
+h1, h2, h3 {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 500;
-  line-height: 1.15;
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(38px, 8vw, 62px);
+  font-size: clamp(48px, 11vw, 76px);
 }
 
 h2 {
-  font-size: clamp(32px, 6vw, 48px);
+  font-size: clamp(38px, 7vw, 56px);
 }
 
 h3 {
-  font-size: 27px;
+  font-size: 30px;
 }
 
 p {
-  margin: 12px 0;
+  margin: 14px 0;
 }
 
 .preview-notice {
-  padding: 8px 16px;
-  background: #E8D9B7;
-  color: #352D23;
+  padding: 7px 16px;
+  background: var(--surface);
+  color: var(--text);
   text-align: center;
-  font-size: 12px;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .brand-header {
-  padding: 28px 20px;
+  padding: 24px 20px 28px;
   text-align: center;
   color: var(--primary);
 }
 
 .brand-header span {
-  font-size: 11px;
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 main {
-  max-width: 1100px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
 .hero {
   position: relative;
   display: grid;
-  min-height: 540px;
+  min-height: 580px;
+  min-height: clamp(580px, 82svh, 800px);
   overflow: hidden;
   isolation: isolate;
-  background: #101B2A;
+  background: var(--primary);
 }
 
 .hero-image {
   position: absolute;
   inset: 0;
   height: 100%;
+  width: 100%;
   z-index: -2;
-  object-position: center 25%;
+  object-position: center top;
 }
 
 .hero::after {
-  content: "";
+  content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   background: linear-gradient(
-    to bottom,
-    transparent 15%,
-    rgba(0, 0, 0, 0.2) 40%,
-    rgba(0, 0, 0, 0.85) 100%
+    180deg,
+    transparent 25%,
+    rgba(0,0,0,.08) 45%,
+    rgba(0,0,0,.55) 75%,
+    rgba(0,0,0,.9) 100%
   );
 }
 
 .hero-content {
   align-self: end;
-  padding: 40px 24px;
-  color: #FFFFFF;
+  padding: 48px 28px;
+  color: #ffffff;
 }
 
 .hero-content h2 {
   max-width: 650px;
-  margin: 14px 0 24px;
-  font-size: clamp(42px, 9vw, 72px);
+  margin: 16px 0 28px;
+  font-size: clamp(42px, 10vw, 76px);
+  line-height: 1.05;
+  text-shadow: 0 2px 20px rgba(0,0,0,.25);
 }
 
 .location {
-  font-size: 11px;
+  font-size: 10px;
   text-transform: uppercase;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 .booking-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 13px 28px;
-  border: 1px solid transparent;
-  border-radius: 4px;
+  min-height: 54px;
+  padding: 14px 26px;
+  border: 1px solid var(--accent);
+  border-radius: 2px;
   background: var(--accent);
-  color: #111111;
+  color: #181818;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
+  letter-spacing: .6px;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: filter 0.2s ease;
+  transition: filter .25s, transform .25s;
 }
 
 .booking-button:hover {
-  filter: brightness(0.92);
+  filter: brightness(1.08);
+  transform: translateY(-2px);
 }
 
 .booking-button:focus-visible {
@@ -164,21 +171,22 @@ main {
 
 .booking-button:disabled {
   cursor: not-allowed;
-  opacity: 0.8;
+  opacity: .85;
+  transform: none;
 }
 
 .experience {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 32px 20px;
+  padding: 36px 24px;
   background: var(--primary);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .experience strong {
   font-family: var(--font-heading);
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 500;
 }
 
@@ -190,64 +198,88 @@ main {
 .presentation {
   display: grid;
   gap: 30px;
-  padding: 48px 24px;
+  padding: 64px 28px;
   align-items: center;
 }
 
 .presentation-image {
   aspect-ratio: 4 / 5;
-  border-radius: 4px;
+  object-position: center top;
 }
 
 .presentation h2 {
-  margin-bottom: 16px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.presentation h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin-top: 22px;
+  background: var(--accent);
+}
+
+.presentation p {
+  max-width: 680px;
+  font-size: 15px;
 }
 
 .differentials {
-  padding: 36px 24px;
+  padding: 48px 24px;
   background: var(--surface);
 }
 
 .differentials h2 {
   text-align: center;
+  color: var(--primary);
 }
 
 .differentials ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
+  gap: 10px;
   padding: 0;
-  margin: 24px 0 0;
+  margin: 28px 0 0;
   list-style: none;
 }
 
 .differentials li {
-  padding: 8px 16px;
+  padding: 9px 16px;
   border: 1px solid var(--accent);
-  border-radius: 3px;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .services {
-  padding: 48px 24px;
+  padding: 64px 28px;
 }
 
 .services h2 {
-  margin-bottom: 28px;
+  margin-bottom: 32px;
   text-align: center;
+  color: var(--primary);
 }
 
 .services-grid {
   display: grid;
-  gap: 16px;
+  gap: 18px;
 }
 
 .service-card {
-  padding: 24px;
-  border: 1px solid var(--secondary);
+  padding: 28px 24px;
+  border-top: 1px solid var(--accent);
   background: var(--surface);
-  border-radius: 4px;
+}
+
+.service-card h3 {
+  color: var(--primary);
+}
+
+.service-card p {
+  font-size: 14px;
+  margin-bottom: 0;
 }
 
 .service-card p:empty {
@@ -255,68 +287,93 @@ main {
 }
 
 .information {
-  padding: 48px 24px;
+  padding: 56px 28px;
   background: var(--primary);
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .information dl {
-  margin: 25px 0;
+  margin: 32px 0;
 }
 
 .information dt {
-  margin-top: 18px;
-  font-weight: 600;
-  font-size: 12px;
+  margin-top: 20px;
+  font-weight: 500;
+  font-size: 10px;
+  color: var(--secondary);
   text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 2px;
 }
 
 .information dd {
-  margin: 4px 0 0;
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255,255,255,0.2);
+  margin: 6px 0 0;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(255,255,255,.2);
 }
 
 footer {
-  padding: 36px 20px;
+  padding: 42px 24px;
   text-align: center;
+  color: var(--primary);
 }
 
 footer strong {
   font-family: var(--font-heading);
-  font-size: 32px;
+  font-size: 38px;
   font-weight: 500;
 }
 
 footer p {
-  margin: 5px 0;
-  font-size: 12px;
+  margin: 4px 0;
+  font-size: 11px;
+  letter-spacing: 1px;
 }
 
 @media (min-width: 768px) {
+
   .hero {
-    min-height: 680px;
+    min-height: 740px;
+  }
+
+  .hero-image {
+    left: auto;
+    width: 65%;
+  }
+
+  .hero::after {
+    background: linear-gradient(
+      90deg,
+      var(--primary) 10%,
+      var(--primary) 28%,
+      rgba(0,0,0,.3) 65%,
+      transparent 100%
+    );
   }
 
   .hero-content {
+    align-self: center;
     padding: 64px;
+    max-width: 610px;
   }
 
   .presentation {
+    padding: 80px 64px;
+  }
+
+  .presentation:has(.presentation-image) {
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    padding: 64px 40px;
+    gap: 60px;
   }
 
   .services-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 
   .services,
   .information,
   .differentials {
-    padding: 64px 40px;
+    padding: 72px 64px;
   }
 }
 
