@@ -2,7 +2,7 @@
   "id": "demo-001",
   "slug": "isabela-demo",
   "status": "draft",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "professional": {
     "name": "Isabela",
     "title": "Massoterapeuta",
@@ -43,7 +43,7 @@
       "Soberana",
       "Sacerdotisa"
     ],
-    "visualAtmosphere": "Femme Fatale, litoral de Fortaleza, hotelaria boutique e elegância noturna",
+    "visualAtmosphere": "Luxo discreto, cetim champanhe, iluminação cinematográfica e hotelaria boutique no litoral de Fortaleza",
     "sensoryLanguage": [
       "Presença",
       "Cuidado",
@@ -65,7 +65,7 @@
     }
   },
   "images": {
-    "hero": "",
+    "hero": "/images/isabela-hero.png",
     "presentation": "",
     "background": "",
     "services": []
