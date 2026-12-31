@@ -1,0 +1,47 @@
+name: Presenca Digital CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    name: Automated Tests and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run automated tests
+        run: npm test
+
+      - name: Build demonstration
+        run: npm run build
+
+      - name: Verify generated landing page
+        run: |
+          test -f dist/index.html
+          test -f dist/styles/landing.css
+          echo "Landing page generated successfully."
+
+      - name: Save demonstration artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: presenca-digital-demo
+          path: dist/
+          retention-days: 7
