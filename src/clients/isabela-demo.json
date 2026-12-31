@@ -1,0 +1,94 @@
+{
+  "id": "demo-001",
+  "slug": "isabela-demo",
+  "status": "draft",
+  "version": "1.0.0",
+  "professional": {
+    "name": "Isabela",
+    "title": "Massoterapeuta",
+    "headline": "Seu momento de bem-estar.",
+    "presentation": "Uma experiência de cuidado corporal que valoriza a presença, o relaxamento e a atenção aos detalhes.",
+    "experienceYears": null,
+    "qualifications": [],
+    "differentials": [
+      "Acolhimento",
+      "Atenção individualizada",
+      "Discrição",
+      "Profissionalismo"
+    ],
+    "services": [
+      {
+        "name": "Massagem clássica relaxante",
+        "description": "Uma pausa dedicada ao relaxamento corporal e ao bem-estar."
+      },
+      {
+        "name": "Massagem terapêutica",
+        "description": "Uma experiência de cuidado adaptada às necessidades individuais."
+      }
+    ]
+  },
+  "contact": {
+    "whatsapp": "",
+    "whatsappMessage": "Olá, Isabela! Gostaria de conhecer seus serviços.",
+    "city": "Fortaleza",
+    "state": "Ceará",
+    "neighborhoods": [],
+    "openingHours": "Sob consulta",
+    "appointmentRequired": true
+  },
+  "identity": {
+    "concept": "Amante Atlântica",
+    "primaryArchetype": "Amante",
+    "secondaryArchetypes": [
+      "Soberana",
+      "Sacerdotisa"
+    ],
+    "visualAtmosphere": "Femme Fatale, litoral de Fortaleza, hotelaria boutique e elegância noturna",
+    "sensoryLanguage": [
+      "Presença",
+      "Cuidado",
+      "Delicadeza",
+      "Aconchego",
+      "Bem-estar"
+    ],
+    "colors": {
+      "primary": "#101B2A",
+      "secondary": "#91AFD2",
+      "accent": "#C6A575",
+      "background": "#F1E7D9",
+      "surface": "#E8DECE",
+      "text": "#181818"
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Montserrat"
+    }
+  },
+  "images": {
+    "hero": "",
+    "presentation": "",
+    "background": "",
+    "services": []
+  },
+  "integration": {
+    "directoryName": "Massagem Fortaleza",
+    "directoryProfileUrl": "",
+    "publishedUrl": ""
+  },
+  "seo": {
+    "title": "Isabela | Massoterapia em Fortaleza",
+    "description": "Página demonstrativa da Presença Digital.",
+    "keywords": [
+      "massoterapia",
+      "Fortaleza",
+      "bem-estar"
+    ],
+    "indexable": false
+  },
+  "approval": {
+    "imageAuthorization": false,
+    "informationVerified": false,
+    "designApproved": false,
+    "publicationApproved": false
+  }
+}
