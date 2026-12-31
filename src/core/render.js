@@ -1,3 +1,4 @@
+
 import { validatePublication } from "./validation.js";
 
 function escapeHTML(value = "") {
@@ -24,7 +25,20 @@ function safeImage(value) {
     : "";
 }
 
-function renderImage(path, alt, className = "") {
+function cssImage(value) {
+  const path = safeImage(value);
+
+  return path
+    ? `url("${path}")`
+    : "none";
+}
+
+function renderImage(
+  path,
+  alt,
+  className = "",
+  eager = false
+) {
   const image = safeImage(path);
 
   if (!image) return "";
@@ -34,6 +48,8 @@ function renderImage(path, alt, className = "") {
       src="${escapeHTML(image)}"
       alt="${escapeHTML(alt)}"
       class="${escapeHTML(className)}"
+      loading="${eager ? "eager" : "lazy"}"
+      decoding="async"
     >
   `;
 }
@@ -57,7 +73,8 @@ export function renderLandingPage(
   const images = client.images || {};
   const seo = client.seo || {};
 
-  const name = professional.name || "Nome profissional";
+  const name =
+    professional.name || "Nome profissional";
 
   const whatsapp = String(
     contact.whatsapp || ""
@@ -65,98 +82,254 @@ export function renderLandingPage(
 
   const message = encodeURIComponent(
     contact.whatsappMessage ||
-      "Olá! Gostaria de informações sobre seus atendimentos."
+    "Olá! Gostaria de informações sobre seus atendimentos."
   );
 
-  const validWhatsapp = /^55[1-9]\d{9,10}$/.test(whatsapp);
+  const validWhatsapp =
+    /^55[1-9]\d{9,10}$/.test(whatsapp);
 
-  const bookingButton = validWhatsapp && !preview
-    ? `
-      <a class="booking-button"
-         href="https://wa.me/${whatsapp}?text=${message}"
-         target="_blank"
-         rel="noopener noreferrer">
-        Agendar pelo WhatsApp
-      </a>
-    `
-    : `
-      <button class="booking-button" disabled>
-        Agendar pelo WhatsApp
-      </button>
-    `;
+  function bookingButton(
+    label = "Agendar pelo WhatsApp"
+  ) {
+    return validWhatsapp && !preview
+      ? `
+        <a
+          class="booking-button"
+          href="https://wa.me/${whatsapp}?text=${message}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          ${escapeHTML(label)}
+        </a>
+      `
+      : `
+        <button
+          class="booking-button"
+          disabled
+        >
+          ${escapeHTML(label)}
+        </button>
+      `;
+  }
 
-  const services = (
-    Array.isArray(professional.services)
-      ? professional.services
-      : []
-  ).map(service => `
-    <article class="service-card">
-      <h3>${escapeHTML(
-        typeof service === "string"
-          ? service
-          : service.name
-      )}</h3>
-      <p>${escapeHTML(service.description || "")}</p>
-    </article>
-  `).join("");
+  const serviceList = Array.isArray(
+    professional.services
+  )
+    ? professional.services
+    : [];
 
-  const differentials = (
-    Array.isArray(professional.differentials)
-      ? professional.differentials
-      : []
-  ).map(item => `
-    <li>${escapeHTML(item)}</li>
-  `).join("");
+  const serviceImages = Array.isArray(
+    images.services
+  )
+    ? images.services
+    : [];
+
+  const services = serviceList.map(
+    (service, index) => {
+      const item = typeof service === "string"
+        ? { name: service }
+        : service || {};
+
+      const imageEntry = serviceImages[index];
+
+      const imagePath =
+        item.image ||
+        (
+          typeof imageEntry === "string"
+            ? imageEntry
+            : imageEntry?.path
+        );
+
+      return `
+        <article class="service-card">
+
+          ${renderImage(
+            imagePath,
+            `Imagem ilustrativa de ${item.name || "massoterapia"}`,
+            "service-image"
+          )}
+
+          <div class="service-content">
+
+            <h3>
+              ${escapeHTML(item.name)}
+            </h3>
+
+            ${item.duration ? `
+              <span class="service-duration">
+                ${escapeHTML(item.duration)}
+              </span>
+            ` : ""}
+
+            <p>
+              ${escapeHTML(
+                item.description || ""
+              )}
+            </p>
+
+            ${item.recommendedFor ? `
+              <p class="service-recommendation">
+                ${escapeHTML(
+                  item.recommendedFor
+                )}
+              </p>
+            ` : ""}
+
+          </div>
+
+        </article>
+      `;
+    }
+  ).join("");
+
+  const differentialList = Array.isArray(
+    professional.differentials
+  )
+    ? professional.differentials
+    : [];
+
+  const differentialDescriptions =
+    professional.differentialDescriptions || {};
+
+  const differentials =
+    differentialList.map(item => {
+
+      const title =
+        typeof item === "string"
+          ? item
+          : item?.title || "";
+
+      const description =
+        typeof item === "string"
+          ? differentialDescriptions[item] || ""
+          : item?.description || "";
+
+      return `
+        <li class="differential-item">
+
+          <h3>${escapeHTML(title)}</h3>
+
+          ${description ? `
+            <p>${escapeHTML(description)}</p>
+          ` : ""}
+
+        </li>
+      `;
+
+    }).join("");
+
+  const neighborhoods =
+    Array.isArray(contact.neighborhoods)
+      ? contact.neighborhoods
+      : [];
 
   const location = [
-    ...(contact.neighborhoods || []),
+    ...neighborhoods,
     contact.city,
     contact.state
   ].filter(Boolean).join(" · ");
 
   const experience =
-    Number.isInteger(professional.experienceYears) &&
-    professional.experienceYears > 0
+    Number.isInteger(
+      professional.experienceYears
+    ) && professional.experienceYears > 0
       ? `
         <div class="experience">
-          <strong>${professional.experienceYears} anos</strong>
-          <span>de experiência profissional</span>
+          <strong>
+            ${professional.experienceYears} anos
+          </strong>
+          <span>
+            de experiência profissional
+          </span>
         </div>
       `
       : "";
 
   return `<!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
   <meta charset="UTF-8">
 
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
 
-  <title>${escapeHTML(seo.title || name)}</title>
+  <title>
+    ${escapeHTML(seo.title || name)}
+  </title>
 
-  <meta name="description"
-        content="${escapeHTML(seo.description || "")}">
+  <meta
+    name="description"
+    content="${escapeHTML(
+      seo.description || ""
+    )}"
+  >
 
-  <meta name="robots"
-        content="${
-          preview || !seo.indexable
-            ? "noindex, nofollow"
-            : "index, follow"
-        }">
+  <meta
+    name="robots"
+    content="${
+      preview || !seo.indexable
+        ? "noindex, nofollow"
+        : "index, follow"
+    }"
+  >
 
-  <link rel="stylesheet" href="/styles/landing.css">
+  <link
+    rel="stylesheet"
+    href="/styles/landing.css"
+  >
 
   <style>
+
     :root {
-      --primary: ${safeColor(colors.primary, "#355965")};
-      --secondary: ${safeColor(colors.secondary, "#A7CCC7")};
-      --accent: ${safeColor(colors.accent, "#929B80")};
-      --background: ${safeColor(colors.background, "#F7F4EC")};
-      --surface: ${safeColor(colors.surface, "#E8DECE")};
-      --text: ${safeColor(colors.text, "#303A38")};
+
+      --primary: ${
+        safeColor(colors.primary, "#355965")
+      };
+
+      --secondary: ${
+        safeColor(colors.secondary, "#A7CCC7")
+      };
+
+      --accent: ${
+        safeColor(colors.accent, "#929B80")
+      };
+
+      --background: ${
+        safeColor(colors.background, "#F7F4EC")
+      };
+
+      --surface: ${
+        safeColor(colors.surface, "#E8DECE")
+      };
+
+      --text: ${
+        safeColor(colors.text, "#303A38")
+      };
+
+      --page-image: ${
+        cssImage(images.background)
+      };
+
+      --silk-image: ${
+        cssImage(images.silk)
+      };
+
+      --water-image: ${
+        cssImage(images.waterReflections)
+      };
+
+      --footer-image: ${
+        cssImage(images.footer)
+      };
+
     }
+
   </style>
+
 </head>
 
 <body>
@@ -168,15 +341,60 @@ export function renderLandingPage(
   ` : ""}
 
   <header class="brand-header">
-    <h1>${escapeHTML(name)}</h1>
-    <span>${escapeHTML(professional.title)}</span>
+
+    <div class="brand-identity">
+
+      <h1>${escapeHTML(name)}</h1>
+
+      <span>
+        ${escapeHTML(professional.title)}
+        ${contact.city ? `
+          | ${escapeHTML(contact.city)}
+        ` : ""}
+      </span>
+
+    </div>
+
+    <details class="site-menu">
+
+      <summary aria-label="Abrir menu">
+        &#9776;
+      </summary>
+
+      <nav aria-label="Menu principal">
+
+        <a href="#inicio">
+          Início
+        </a>
+
+        <a href="#sobre">
+          Conheça ${escapeHTML(name)}
+        </a>
+
+        <a href="#experiencias">
+          Experiências
+        </a>
+
+        <a href="#atendimento">
+          Atendimento
+        </a>
+
+      </nav>
+
+    </details>
+
   </header>
 
   <main>
 
-    <section class="hero">
+    <section class="hero" id="inicio">
 
-      ${renderImage(images.hero, name, "hero-image")}
+      ${renderImage(
+        images.hero,
+        name,
+        "hero-image",
+        true
+      )}
 
       <div class="hero-content">
 
@@ -184,16 +402,33 @@ export function renderLandingPage(
           ${escapeHTML(contact.city)}
         </span>
 
-        <h2>${escapeHTML(professional.headline)}</h2>
+        <h2>
+          ${escapeHTML(
+            professional.headline
+          )}
+        </h2>
 
-        ${bookingButton}
+        <p class="hero-description">
+          ${escapeHTML(
+            professional.subtitle ||
+            "Uma experiência de cuidado corporal, presença e bem-estar."
+          )}
+        </p>
+
+        ${bookingButton(
+          "Reserve seu momento"
+        )}
 
       </div>
+
     </section>
 
     ${experience}
 
-    <section class="presentation">
+    <section
+      class="presentation"
+      id="sobre"
+    >
 
       ${renderImage(
         images.presentation,
@@ -201,64 +436,135 @@ export function renderLandingPage(
         "presentation-image"
       )}
 
-      <div>
-        <h2>Conheça ${escapeHTML(name)}</h2>
+      <div class="presentation-content">
+
+        <h2>
+          Conheça ${escapeHTML(name)}
+        </h2>
 
         <p>
-          ${escapeHTML(professional.presentation)}
+          ${escapeHTML(
+            professional.presentation
+          )}
         </p>
+
       </div>
 
     </section>
 
-    ${differentials ? `
-      <section class="differentials">
-        <h2>Diferenciais</h2>
-        <ul>${differentials}</ul>
+    ${services ? `
+      <section
+        class="services"
+        id="experiencias"
+      >
+
+        <h2>
+          Experiências terapêuticas
+        </h2>
+
+        <div class="services-grid">
+
+          ${services}
+
+        </div>
+
       </section>
     ` : ""}
 
-    <section class="services">
+    ${differentials ? `
+      <section class="differentials">
 
-      <h2>Experiências terapêuticas</h2>
+        <h2>
+          Cuidado em cada detalhe
+        </h2>
 
-      <div class="services-grid">
-        ${services}
-      </div>
+        <ul class="differentials-grid">
+          ${differentials}
+        </ul>
 
-    </section>
+      </section>
+    ` : ""}
 
-    <section class="information">
+    <section
+      class="information"
+      id="atendimento"
+    >
 
-      <h2>Informações de atendimento</h2>
+      <h2>
+        Informações de atendimento
+      </h2>
 
       <dl>
 
         <dt>Localização</dt>
-        <dd>${escapeHTML(location)}</dd>
+
+        <dd>
+          ${escapeHTML(location)}
+        </dd>
 
         <dt>Horários</dt>
-        <dd>${escapeHTML(contact.openingHours)}</dd>
+
+        <dd>
+          ${escapeHTML(
+            contact.openingHours
+          )}
+        </dd>
 
         ${contact.appointmentRequired ? `
           <dt>Agendamento</dt>
-          <dd>Atendimento com hora marcada.</dd>
+          <dd>
+            Atendimento com hora marcada.
+          </dd>
         ` : ""}
 
       </dl>
 
-      ${bookingButton}
+      ${bookingButton()}
+
+    </section>
+
+    <section class="closing-section">
+
+      <div class="closing-content">
+
+        <h2>
+          ${escapeHTML(
+            professional.closingHeadline ||
+            "Reserve um tempo para você."
+          )}
+        </h2>
+
+        ${professional.closingText ? `
+          <p>
+            ${escapeHTML(
+              professional.closingText
+            )}
+          </p>
+        ` : ""}
+
+        ${bookingButton()}
+
+      </div>
 
     </section>
 
   </main>
 
-  <footer>
+  <footer class="site-footer">
+
     <strong>${escapeHTML(name)}</strong>
-    <p>${escapeHTML(professional.title)}</p>
-    <p>${escapeHTML(contact.city)}</p>
+
+    <p>
+      ${escapeHTML(professional.title)}
+    </p>
+
+    <p>
+      ${escapeHTML(contact.city)}
+    </p>
+
   </footer>
 
 </body>
+
 </html>`;
 }
