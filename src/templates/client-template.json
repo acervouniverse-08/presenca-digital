@@ -1,0 +1,67 @@
+{
+  "id": "",
+  "slug": "",
+  "status": "draft",
+  "version": "1.0.0",
+  "professional": {
+    "name": "",
+    "title": "Massoterapeuta",
+    "headline": "",
+    "presentation": "",
+    "experienceYears": null,
+    "qualifications": [],
+    "differentials": [],
+    "services": []
+  },
+  "contact": {
+    "whatsapp": "",
+    "whatsappMessage": "Olá! Gostaria de saber mais sobre seus atendimentos.",
+    "city": "Fortaleza",
+    "state": "Ceará",
+    "neighborhoods": [],
+    "openingHours": "",
+    "appointmentRequired": true
+  },
+  "identity": {
+    "concept": "",
+    "primaryArchetype": "Amante",
+    "secondaryArchetypes": [],
+    "visualAtmosphere": "",
+    "sensoryLanguage": [],
+    "colors": {
+      "primary": "",
+      "secondary": "",
+      "accent": "",
+      "background": "",
+      "surface": "",
+      "text": ""
+    },
+    "fonts": {
+      "heading": "Cormorant Garamond",
+      "body": "Montserrat"
+    }
+  },
+  "images": {
+    "hero": "",
+    "presentation": "",
+    "background": "",
+    "services": []
+  },
+  "integration": {
+    "directoryName": "Massagem Fortaleza",
+    "directoryProfileUrl": "",
+    "publishedUrl": ""
+  },
+  "seo": {
+    "title": "",
+    "description": "",
+    "keywords": [],
+    "indexable": false
+  },
+  "approval": {
+    "imageAuthorization": false,
+    "informationVerified": false,
+    "designApproved": false,
+    "publicationApproved": false
+  }
+}
