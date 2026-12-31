@@ -1,35 +1,36 @@
+
 {
   "id": "demo-001",
   "slug": "isabela-demo",
   "status": "draft",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "professional": {
     "name": "Isabela",
     "title": "Massoterapeuta",
-    "headline": "Seu momento de bem-estar.",
-    "presentation": "Uma experiência de cuidado corporal que valoriza a presença, o relaxamento e a atenção aos detalhes.",
+    "headline": "A arte de desacelerar.",
+    "presentation": "Acredito que o cuidado com o corpo começa pela capacidade de perceber aquilo que sentimos. Minha proposta reúne técnicas de massoterapia e experiências terapêuticas alternativas, valorizando o relaxamento, a presença e a individualidade. Cada atendimento é conduzido com atenção, respeito e cuidado, proporcionando um momento reservado ao seu bem-estar.",
     "experienceYears": null,
     "qualifications": [],
     "differentials": [
-      "Acolhimento",
       "Atenção individualizada",
+      "Acolhimento",
       "Discrição",
       "Profissionalismo"
     ],
     "services": [
       {
         "name": "Massagem clássica relaxante",
-        "description": "Uma pausa dedicada ao relaxamento corporal e ao bem-estar."
+        "description": "Uma experiência de cuidado corporal conduzida por movimentos manuais ritmados, deslizamentos suaves e pressões adaptadas às suas preferências. Um convite para desacelerar, relaxar e desfrutar de um momento de conforto e tranquilidade."
       },
       {
-        "name": "Massagem terapêutica",
-        "description": "Uma experiência de cuidado adaptada às necessidades individuais."
+        "name": "Experiências terapêuticas alternativas",
+        "description": "Uma abordagem individualizada que valoriza a percepção corporal, a presença e o acolhimento. Cada experiência respeita seus limites e necessidades, proporcionando um espaço dedicado ao cuidado e ao bem-estar."
       }
     ]
   },
   "contact": {
     "whatsapp": "",
-    "whatsappMessage": "Olá, Isabela! Gostaria de conhecer seus serviços.",
+    "whatsappMessage": "Olá, Isabela! Gostaria de conhecer suas experiências terapêuticas e consultar os horários disponíveis.",
     "city": "Fortaleza",
     "state": "Ceará",
     "neighborhoods": [],
@@ -43,21 +44,23 @@
       "Soberana",
       "Sacerdotisa"
     ],
-    "visualAtmosphere": "Luxo discreto, cetim champanhe, iluminação cinematográfica e hotelaria boutique no litoral de Fortaleza",
+    "visualAtmosphere": "Luxo litorâneo luminoso, oceano translúcido, areia perolada, seda champanhe, reflexos aquáticos e hotelaria boutique em Fortaleza.",
     "sensoryLanguage": [
       "Presença",
-      "Cuidado",
+      "Frescor",
+      "Serenidade",
       "Delicadeza",
       "Aconchego",
+      "Conforto",
       "Bem-estar"
     ],
     "colors": {
-      "primary": "#101B2A",
-      "secondary": "#91AFD2",
+      "primary": "#203C50",
+      "secondary": "#A9CDD6",
       "accent": "#C6A575",
-      "background": "#F1E7D9",
-      "surface": "#E8DECE",
-      "text": "#181818"
+      "background": "#F8F4ED",
+      "surface": "#E8DCCB",
+      "text": "#203C50"
     },
     "fonts": {
       "heading": "Cormorant Garamond",
@@ -66,8 +69,8 @@
   },
   "images": {
     "hero": "/images/6CB499C0-4201-420E-B9E2-213986B630EE.png",
-    "presentation": "",
-    "background": "",
+    "presentation": "/images/isabela-portrait.png",
+    "background": "/images/atlantica-bg.png",
     "services": []
   },
   "integration": {
@@ -76,11 +79,13 @@
     "publishedUrl": ""
   },
   "seo": {
-    "title": "Isabela | Massoterapia em Fortaleza",
-    "description": "Página demonstrativa da Presença Digital.",
+    "title": "Isabela | Massoterapia e bem-estar em Fortaleza",
+    "description": "Conheça a proposta demonstrativa de massoterapia e experiências de cuidado corporal da Isabela, em Fortaleza.",
     "keywords": [
       "massoterapia",
+      "massagem relaxante",
       "Fortaleza",
+      "cuidado corporal",
       "bem-estar"
     ],
     "indexable": false
