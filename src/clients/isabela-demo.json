@@ -3,11 +3,12 @@
   "id": "demo-001",
   "slug": "isabela-demo",
   "status": "draft",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "professional": {
     "name": "Isabela",
     "title": "Massoterapeuta",
     "headline": "A arte de desacelerar.",
+    "subtitle": "Uma experiência de cuidado corporal, presença e bem-estar.",
     "presentation": "Acredito que o cuidado com o corpo começa pela capacidade de perceber aquilo que sentimos. Minha proposta reúne técnicas de massoterapia e experiências terapêuticas alternativas, valorizando o relaxamento, a presença e a individualidade. Cada atendimento é conduzido com atenção, respeito e cuidado, proporcionando um momento reservado ao seu bem-estar.",
     "experienceYears": null,
     "qualifications": [],
@@ -17,16 +18,26 @@
       "Discrição",
       "Profissionalismo"
     ],
+    "differentialDescriptions": {
+      "Atenção individualizada": "Cada atendimento considera seu momento, suas preferências e suas necessidades individuais.",
+      "Acolhimento": "Um espaço dedicado ao cuidado, no qual você pode desacelerar e dedicar atenção a si.",
+      "Discrição": "Privacidade e respeito são princípios essenciais de uma experiência de confiança.",
+      "Profissionalismo": "Atendimentos conduzidos com responsabilidade, atenção e respeito aos limites individuais."
+    },
     "services": [
       {
         "name": "Massagem clássica relaxante",
-        "description": "Uma experiência de cuidado corporal conduzida por movimentos manuais ritmados, deslizamentos suaves e pressões adaptadas às suas preferências. Um convite para desacelerar, relaxar e desfrutar de um momento de conforto e tranquilidade."
+        "description": "Uma experiência de cuidado corporal conduzida por movimentos manuais ritmados, deslizamentos suaves e pressões adaptadas às suas preferências. Um convite para desacelerar, relaxar e desfrutar de um momento de conforto e tranquilidade.",
+        "recommendedFor": "Para quem busca uma pausa na rotina e uma experiência de relaxamento corporal."
       },
       {
         "name": "Experiências terapêuticas alternativas",
-        "description": "Uma abordagem individualizada que valoriza a percepção corporal, a presença e o acolhimento. Cada experiência respeita seus limites e necessidades, proporcionando um espaço dedicado ao cuidado e ao bem-estar."
+        "description": "Uma abordagem individualizada que valoriza a percepção corporal, a presença e o acolhimento. Cada experiência respeita seus limites e necessidades, proporcionando um espaço dedicado ao cuidado e ao bem-estar.",
+        "recommendedFor": "Para quem deseja conhecer diferentes experiências de cuidado corporal em um ambiente profissional."
       }
-    ]
+    ],
+    "closingHeadline": "Alguns momentos merecem ser vividos sem pressa.",
+    "closingText": "Reserve um tempo para você."
   },
   "contact": {
     "whatsapp": "",
@@ -71,7 +82,13 @@
     "hero": "/images/6CB499C0-4201-420E-B9E2-213986B630EE.png",
     "presentation": "/images/isabela-portrait.png",
     "background": "/images/atlantica-bg.png",
-    "services": []
+    "silk": "/images/champagne-silk.png",
+    "waterReflections": "/images/water-reflections.png",
+    "footer": "/images/ocean-footer.png",
+    "services": [
+      "/images/massage-classic.png",
+      "/images/massage-alternative.png"
+    ]
   },
   "integration": {
     "directoryName": "Massagem Fortaleza",
