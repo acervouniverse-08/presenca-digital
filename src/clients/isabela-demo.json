@@ -2,7 +2,7 @@
   "id": "demo-001",
   "slug": "isabela-demo",
   "status": "draft",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "professional": {
     "name": "Isabela",
     "title": "Massoterapeuta",
@@ -65,7 +65,7 @@
     }
   },
   "images": {
-    "hero": "/images/isabela-hero.png",
+    "hero": "/images/6CB499C0-4201-420E-B9E2-213986B630EE.png",
     "presentation": "",
     "background": "",
     "services": []
