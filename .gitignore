@@ -1,0 +1,46 @@
+# PRESENCA DIGITAL | v0.1.0
+
+# Dependencias
+node_modules/
+
+# Variaveis de ambiente
+.env
+.env.*
+!.env.example
+
+# Credenciais
+*.pem
+*.key
+*.p12
+secrets/
+credentials/
+
+# Dados privados
+private/
+client-data/
+
+# Vercel
+.vercel/
+
+# Builds
+.next/
+dist/
+build/
+out/
+
+# Testes
+coverage/
+test-results/
+playwright-report/
+
+# Logs
+*.log
+
+# Arquivos temporarios
+tmp/
+temp/
+.cache/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
