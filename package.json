@@ -1,0 +1,15 @@
+{
+  "name": "presenca-digital",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plataforma de landing pages personalizadas para profissionais de massoterapia e bem-estar",
+  "author": "Vitória Araújo",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "UNLICENSED"
+}
