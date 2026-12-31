@@ -78,8 +78,55 @@ test("Impede geração pública não autorizada", () => {
 test("Aplica identidade visual personalizada", () => {
   const html = renderLandingPage(demo);
 
-  assert.ok(html.includes("#101B2A"));
-  assert.ok(html.includes("#C6A575"));
+  const colors = demo.identity.colors;
+
+  const properties = [
+    "primary",
+    "secondary",
+    "accent",
+    "background",
+    "surface",
+    "text"
+  ];
+
+  for (const property of properties) {
+    const color = colors[property];
+
+    assert.match(color, /^#[0-9A-Fa-f]{6}$/);
+
+    assert.match(
+      html,
+      new RegExp(
+        `--${property}\\s*:\\s*${color}\\s*;`,
+        "i"
+      )
+    );
+  }
+});
+
+test("Permite diferentes paletas por profissional", () => {
+  const client = structuredClone(demo);
+
+  client.identity.colors.primary = "#526A50";
+  client.identity.colors.accent = "#B88CA4";
+  client.identity.colors.background = "#FAF3F0";
+
+  const html = renderLandingPage(client);
+
+  assert.match(
+    html,
+    /--primary\s*:\s*#526A50\s*;/i
+  );
+
+  assert.match(
+    html,
+    /--accent\s*:\s*#B88CA4\s*;/i
+  );
+
+  assert.match(
+    html,
+    /--background\s*:\s*#FAF3F0\s*;/i
+  );
 });
 
 test("Protege textos contra inserção de HTML", () => {
